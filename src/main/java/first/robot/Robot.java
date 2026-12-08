@@ -319,7 +319,7 @@ public class Robot extends TimedRobot {
   @Override
   public void teleopInit() {
     run = true;
-    global = false;
+    global = true;
     
     Blocker.getEncoder().setPosition(blockerPos[0]);
     blockerState = 0;

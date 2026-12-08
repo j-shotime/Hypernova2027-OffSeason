@@ -14,7 +14,6 @@ import com.ctre.phoenix6.CANBus;
 import pabeles.concurrency.IntOperatorTask.Max;
 
 public class SwerveDrive extends SubsystemBase {
-    private static final double TRANSLATION_ANGLE_HOLD_THRESHOLD = 0.08;
     private final double widthInches;
     private final double heightInches;
     private final SwerveModule frontLeft;
