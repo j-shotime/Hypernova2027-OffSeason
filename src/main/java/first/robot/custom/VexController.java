@@ -5,7 +5,7 @@ import org.wpilib.driverstation.Gamepad;
 import org.wpilib.driverstation.GenericHID;
 import org.wpilib.driverstation.GenericHID.RumbleType;
 
-public class VexController {
+public class VexController extends MyController {
     private final CommandGenericHID hid;
     private static final double AXIS_DEADBAND = 0.05;
 
@@ -19,90 +19,99 @@ public class VexController {
     }
 
     // Getters for axes (left stick, right stick, triggers, etc.)
-    public double getLeftX() {
+    @Override
+    public double LeftStickX() {
         return driveCurve(hid.getRawAxis(0));
     }
 
-    public double getLeftY() {
+    @Override
+    public double LeftStickY() {
         return -driveCurve(hid.getRawAxis(1));
     }
 
-    public double getRightX() {
+    @Override
+    public double RightStickX() {
         return driveCurve(hid.getRawAxis(2));
     }
 
-    public double getRightY() {
+    @Override
+    public double RightStickY() {
         return -driveCurve(hid.getRawAxis(3));
     }
 
     // Button getters - Face buttons
-    public boolean getButtonA() {
+    @Override
+    public boolean ButtonA() {
         return hid.button(1).getAsBoolean();
     }
 
-    public boolean getButtonB() {
+    @Override
+    public boolean ButtonB() {
         return hid.button(0).getAsBoolean();
     }
 
-    public boolean getButtonX() {
+    @Override
+    public boolean ButtonX() {
         return hid.button(3).getAsBoolean();
     }
 
-    public boolean getButtonY() {
+    @Override
+    public boolean ButtonY() {
         return hid.button(2).getAsBoolean();
     }
 
     // Shoulder buttons
-    public boolean getButtonL1() {
+    @Override
+    public boolean LeftBumper() {
         return hid.button(4).getAsBoolean();
     }
 
-    public boolean getButtonR1() {
+    @Override
+    public boolean RightBumper() {
         return hid.button(5).getAsBoolean();
+    } 
+    @Override
+    public boolean RightStickButton() {
+        throw new IllegalArgumentException("Right Stick Button does not exist on this controller");
+    } 
+    @Override
+    public boolean LeftStickButton() {
+        throw new IllegalArgumentException("Left Stick Button does not exist on this controller");
     }
 
-    public boolean getButtonL2() {
-        return hid.button(6).getAsBoolean();
+    @Override
+    public double LeftTrigger() {
+        return hid.button(6).getAsBoolean() ? 1 : 0;
     }
 
-    public boolean getButtonR2() {
-        return hid.button(7).getAsBoolean();
+    @Override
+    public double RightTrigger() {
+        return hid.button(7).getAsBoolean() ? 1 : 0;
     }
 
     // Directional buttons
-    public boolean getButtonUp() {
+    @Override
+    public boolean ButtonUp() {
         return hid.button(12).getAsBoolean();
     }
 
-    public boolean getButtonDown() {
+    @Override
+    public boolean ButtonDown() {
         return hid.button(13).getAsBoolean();
     }
 
-    public boolean getButtonLeft() {
+    @Override
+    public boolean ButtonLeft() {
         return hid.button(14).getAsBoolean();
     }
 
-    public boolean getButtonRight() {
+    @Override
+    public boolean ButtonRight() {
         return hid.button(15).getAsBoolean();
     }
 
-    public boolean getButtonCenter() {
-        return hid.button(13).getAsBoolean();
-    }
 
-    public void testPrintAllValues() {
-        System.out.println("=== VEXCONTROLLER PORT 0 DEBUG ===");
-        System.out.println("Axes - LeftX: " + getLeftX() + " LeftY: " + getLeftY() + " RightX: " + getRightX() + " RightY: " + getRightY());
-        for (int axis = 0; axis < 4; axis++) {
-            System.out.println("  Raw Axis " + axis + ": " + hid.getRawAxis(axis));
-        }
-        System.out.println("Buttons:");
-        for (int button = 1; button <= 16; button++) {
-            if (hid.button(button).getAsBoolean()) {
-                System.out.println("  Button " + button + " PRESSED");
-            }
-        }
-    }
+  
 
     // Utility
     public CommandGenericHID getHID() {

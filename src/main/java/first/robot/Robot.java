@@ -66,6 +66,7 @@ import com.revrobotics.spark.SparkLowLevel.ControlType;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 import first.robot.subsystems.drivetrain.*;
+import first.robot.custom.*;
 
 import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.hardware.imu.OnboardIMU;
@@ -81,8 +82,8 @@ public class Robot extends TimedRobot {
   private final RobotContainer robotContainer;
   //private final first.robot.custom.VexController controller = new first.robot.custom.VexController(0);
 
-  XboxController driverController = new XboxController(0);
-  XboxController programmerController = new XboxController(1);
+  MyController driverController = new MyXboxController(0);
+  MyController programmerController = new MyXboxController(1);
   Timer timer2 = new Timer();
   Timer timer = new Timer();
   public static final CANBus CAN_S0 = new CANBus(CANPort.CAN_S0);
@@ -325,28 +326,28 @@ public class Robot extends TimedRobot {
     addPeriodic(()->
     {
       double yaw = imu.getYawRadians();
-      double multiplier = (1-programmerController.getRightTrigger());
+      double multiplier = (1-programmerController.RightTrigger());
       if(!run) return;
       if(global)
       {
-        if(driverController.getRightTrigger() == 0)
+        if(driverController.RightTrigger() == 0)
         { 
-          swerveDrive.globalArcadeDrive(-driverController.getLeftY()*multiplier, driverController.getLeftX()*multiplier, driverController.getRightX()*multiplier,Math.PI-yaw);
+          swerveDrive.globalArcadeDrive(-driverController.LeftStickY()*multiplier, driverController.LeftStickX()*multiplier, driverController.RightStickX()*multiplier,Math.PI-yaw);
         }
         else
         {
-          swerveDrive.globalArcadeDrive(-driverController.getLeftY()*multiplier, driverController.getLeftX()*multiplier, 0,Math.PI-yaw);
+          swerveDrive.globalArcadeDrive(-driverController.LeftStickY()*multiplier, driverController.LeftStickX()*multiplier, 0,Math.PI-yaw);
         }
       }
       else
       {
-        if(driverController.getRightTrigger() == 0)
+        if(driverController.RightTrigger() == 0)
         { 
-          swerveDrive.localArcadeDrive(-driverController.getLeftY()*multiplier, driverController.getLeftX()*multiplier, driverController.getRightX()*multiplier);
+          swerveDrive.localArcadeDrive(-driverController.LeftStickY()*multiplier, driverController.LeftStickX()*multiplier, driverController.RightStickX()*multiplier);
         }
         else
         {
-          swerveDrive.localArcadeDrive(-driverController.getLeftY()*multiplier, driverController.getLeftX()*multiplier, 0);
+          swerveDrive.localArcadeDrive(-driverController.LeftStickY()*multiplier, driverController.LeftStickX()*multiplier, 0);
         }
       }
     }, 0.002);
