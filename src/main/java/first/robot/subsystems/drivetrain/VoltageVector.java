@@ -22,7 +22,7 @@ public record VoltageVector(
     
     public VoltageVector(Voltage voltage, Angle angle) 
     {
-        
+        /* 
         if(voltage.in(Units.Volts) < 0)
         {
             this.voltage = voltage.times(-1);
@@ -31,6 +31,13 @@ public record VoltageVector(
         }
         this.voltage = voltage;
         this.angle = normalize(angle);
+        */
+    
+        this.voltage = Units.Volts.of(Math.abs(voltage.in(Units.Volts)));
+        this.angle = voltage.in(Units.Volts) < 0 ? 
+        normalize(angle.plus(Units.Radians.of(Math.PI))) : 
+        normalize(angle);
+
     }
 
     public VoltageVector addVector(VoltageVector other) {
@@ -53,7 +60,6 @@ public record VoltageVector(
         if (radians < 0) {
             radians += 2.0 * Math.PI;
         }
-
         return Units.Radians.of(radians);
     }
 
